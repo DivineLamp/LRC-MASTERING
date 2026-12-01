@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="purple">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#141218">
+<title>LRC Studio — караоке-тайминги</title>
+<!-- Telegram Web App SDK -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,1,0&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   FIX: Material Symbols base class
+   ========================================================= */
+.mi {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+  user-select: none;
+}
+
+/* =========================================================
+   MATERIAL YOU — DARK PALETTES (seeds)
+   ========================================================= */
+:root,
+[data-theme="purple"]{
+  --primary:#D0BCFF;--on-primary:#381E72;
+  --primary-container:#4F378B;--on-primary-container:#EADDFF;
+  --secondary:#CCC2DC;--on-secondary:#332D41;
+  --secondary-container:#4A4458;--on-secondary-container:#E8DEF8;
+  --tertiary:#EFB8C8;--on-tertiary:#492532;
+  --tertiary-container:#633B48;--on-tertiary-container:#FFD8E4;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#141218;--on-surface:#E6E0E9;
+  --surface-variant:#49454F;--on-surface-variant:#CAC4D0;
+  --outline:#938F99;--outline-variant:#49454F;
+  --sc-lowest:#0F0D13;--sc-low:#1D1B20;--sc:#211F26;
+  --sc-high:#2B2930;--sc-highest:#36343B;
+  --glass-bg: rgba(29, 27, 32, 0.65);
+  --glass-border: rgba(230, 224, 233, 0.1);
+}
+[data-theme="blue"]{
+  --primary:#A8C7FA;--on-primary:#062E6F;
+  --primary-container:#0842A0;--on-primary-container:#D3E3FD;
+  --secondary:#BFC6DC;--on-secondary:#293041;
+  --secondary-container:#3F4759;--on-secondary-container:#DBE2F9;
+  --tertiary:#DEBCDF;--on-tertiary:#402843;
+  --tertiary-container:#583E5B;--on-tertiary-container:#FBD7FC;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#111318;--on-surface:#E1E2E9;
+  --surface-variant:#44474E;--on-surface-variant:#C4C6D0;
+  --outline:#8E9099;--outline-variant:#44474E;
+  --sc-lowest:#0C0E13;--sc-low:#191C20;--sc:#1D2024;
+  --sc-high:#282A2F;--sc-highest:#33353A;
+  --glass-bg: rgba(25, 28, 32, 0.65);
+  --glass-border: rgba(225, 226, 233, 0.1);
+}
+[data-theme="green"]{
+  --primary:#B1D18F;--on-primary:#1F3701;
+  --primary-container:#354E16;--on-primary-container:#CCEBA9;
+  --secondary:#C1C9B2;--on-secondary:#2C331F;
+  --secondary-container:#424935;--on-secondary-container:#DDE5CD;
+  --tertiary:#A1CFCB;--on-tertiary:#003734;
+  --tertiary-container:#1F4E4A;--on-tertiary-container:#BDEBE7;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#11140E;--on-surface:#E2E4DC;
+  --surface-variant:#44483E;--on-surface-variant:#C4C7BE;
+  --outline:#8E9188;--outline-variant:#44483E;
+  --sc-lowest:#0C0F0A;--sc-low:#191C16;--sc:#1D211A;
+  --sc-high:#282B24;--sc-highest:#33362F;
+  --glass-bg: rgba(25, 28, 22, 0.65);
+  --glass-border: rgba(226, 228, 220, 0.1);
+}
+[data-theme="pink"]{
+  --primary:#FFB3B4;--on-primary:#68000C;
+  --primary-container:#93001A;--on-primary-container:#FFDADA;
+  --secondary:#E5BDBC;--on-secondary:#442928;
+  --secondary-container:#5D3F3E;--on-secondary-container:#FFDADA;
+  --tertiary:#E6C093;--on-tertiary:#432C0A;
+  --tertiary-container:#5E421F;--on-tertiary-container:#FFDCB1;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#191112;--on-surface:#F0DEDE;
+  --surface-variant:#524344;--on-surface-variant:#D7C1C2;
+  --outline:#A08C8D;--outline-variant:#524344;
+  --sc-lowest:#140C0D;--sc-low:#22191A;--sc:#261D1E;
+  --sc-high:#312828;--sc-highest:#3D3233;
+  --glass-bg: rgba(34, 25, 26, 0.65);
+  --glass-border: rgba(240, 222, 222, 0.1);
+}
+[data-theme="teal"]{
+  --primary:#84D5C7;--on-primary:#003731;
+  --primary-container:#005048;--on-primary-container:#A1F1E3;
+  --secondary:#B1CCC7;--on-secondary:#1C3531;
+  --secondary-container:#334B48;--on-secondary-container:#CDE8E3;
+  --tertiary:#AAC7E7;--on-tertiary:#10304B;
+  --tertiary-container:#2A4763;--on-tertiary-container:#C9E4FF;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#0E1513;--on-surface:#DDE4E1;
+  --surface-variant:#3F4947;--on-surface-variant:#BEC9C5;
+  --outline:#889391;--outline-variant:#3F4947;
+  --sc-lowest:#090F0E;--sc-low:#161D1B;--sc:#1A2120;
+  --sc-high:#252B2A;--sc-highest:#303634;
+  --glass-bg: rgba(22, 29, 27, 0.65);
+  --glass-border: rgba(221, 228, 225, 0.1);
+}
+[data-theme="orange"]{
+  --primary:#FFB787;--on-primary:#542100;
+  --primary-container:#763300;--on-primary-container:#FFDCC2;
+  --secondary:#DDC1AE;--on-secondary:#3E2D1F;
+  --secondary-container:#564334;--on-secondary-container:#FADDC9;
+  --tertiary:#C5C8A0;--on-tertiary:#2F3215;
+  --tertiary-container:#46492A;--on-tertiary-container:#E1E4BA;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#171310;--on-surface:#EDE0D8;
+  --surface-variant:#52443C;--on-surface-variant:#D7C2B7;
+  --outline:#A08D81;--outline-variant:#52443C;
+  --sc-lowest:#120E0B;--sc-low:#1F1B17;--sc:#241F1B;
+  --sc-high:#2E2925;--sc-highest:#3A342F;
+  --glass-bg: rgba(31, 27, 23, 0.65);
+  --glass-border: rgba(237, 224, 216, 0.1);
+}
+[data-theme="yellow"]{
+  --primary:#E8C547;--on-primary:#3B2E00;
+  --primary-container:#544200;--on-primary-container:#FFE17E;
+  --secondary:#D0C6A0;--on-secondary:#36301B;
+  --secondary-container:#4D4630;--on-secondary-container:#EDE2BA;
+  --tertiary:#AECBA5;--on-tertiary:#1A3417;
+  --tertiary-container:#314B2D;--on-tertiary-container:#CAE7C0;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#15130C;--on-surface:#E9E2D3;
+  --surface-variant:#4C463A;--on-surface-variant:#CDC6B6;
+  --outline:#979184;--outline-variant:#4C463A;
+  --sc-lowest:#100E07;--sc-low:#1D1B14;--sc:#221F18;
+  --sc-high:#2D2A22;--sc-highest:#38352C;
+  --glass-bg: rgba(29, 27, 20, 0.65);
+  --glass-border: rgba(233, 226, 211, 0.1);
+}
+[data-theme="crimson"]{
+  --primary:#F2B8B5;--on-primary:#4A0E10;
+  --primary-container:#6B1D1F;--on-primary-container:#FFDADA;
+  --secondary:#E2BDBC;--on-secondary:#412828;
+  --secondary-container:#5A3F3F;--on-secondary-container:#FFDADA;
+  --tertiary:#E0C38A;--on-tertiary:#3E2E04;
+  --tertiary-container:#57441C;--on-tertiary-container:#FDE1A6;
+  --error:#F2B8B5;--on-error:#601410;
+  --surface:#1A1111;--on-surface:#F2DEDD;
+  --surface-variant:#544342;--on-surface-variant:#D9C1C0;
+  --outline:#A28C8B;--outline-variant:#544342;
+  --sc-lowest:#140C0C;--sc-low:#231919;--sc:#271D1D;
+  --sc-high:#322828;--sc-highest:#3E3232;
+  --glass-bg: rgba(35, 25, 25, 0.65);
+  --glass-border: rgba(242, 222, 221, 0.1);
+}
+
+:root{
+  --sh-xs:4px;--sh-sm:8px;--sh-md:12px;--sh-lg:16px;--sh-xl:28px;--sh-full:9999px;
+  --el-0:none;
+  --el-1:0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+  --el-2:0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+  --el-3:0 1px 3px rgba(0,0,0,.30), 0 4px 8px 3px rgba(0,0,0,.15);
+  --el-4:0 2px 3px rgba(0,0,0,.30), 0 6px 10px 4px rgba(0,0,0,.15);
+  --el-5:0 4px 4px rgba(0,0,0,.30), 0 8px 12px 6px rgba(0,0,0,.15);
+  --state-hover:0.08;--state-focus:0.12;--state-pressed:0.12;
+  /* TMA safe area */
+  --tma-top: env(safe-area-inset-top, 0px);
+  --tma-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Roboto',system-ui,sans-serif;
+  font-size:14px;
+  color:var(--on-surface);
+  background: var(--surface);
+  background-image: 
+    radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 60%),
+    radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--tertiary) 12%, transparent) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .3s, color .3s;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
+input,textarea{font-family:inherit}
+
+/* =========================================================
+   LIQUID GLASS
+   ========================================================= */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================
+   MATERIAL 3 — BUTTONS & CHIPS
+   ========================================================= */
+.m3-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 24px;border-radius:var(--sh-full);
+  font-size:14px;font-weight:500;letter-spacing:.01em;white-space:nowrap;
+  overflow:hidden;transition:box-shadow .2s, background-color .2s, transform .08s;
+}
+.m3-btn--filled{background:var(--primary);color:var(--on-primary)}
+.m3-btn--filled:hover{box-shadow:var(--el-1)}
+.m3-btn--filled:active{transform:scale(.98)}
+.m3-btn--tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.m3-btn--tonal:hover{box-shadow:var(--el-1)}
+.m3-btn--tonal:active{transform:scale(.98)}
+.m3-btn--outlined{background:transparent;color:var(--primary);border:1px solid var(--outline)}
+.m3-btn--outlined:hover{background:rgba(208,188,255,.08)}
+.m3-btn--text{background:transparent;color:var(--primary);padding:0 12px}
+.m3-btn--text:hover{background:rgba(208,188,255,.08)}
+.m3-btn--elevated{background:var(--sc-low);color:var(--primary);box-shadow:var(--el-1)}
+.m3-btn--elevated:hover{box-shadow:var(--el-2)}
+.m3-btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
+.m3-btn .mi{font-size:18px}
+
+.m3-icon-btn{
+  position:relative;width:40px;height:40px;border-radius:var(--sh-full);
+  display:grid;place-items:center;overflow:hidden;
+  color:var(--on-surface-variant);transition:background .2s;
+}
+.m3-icon-btn:hover{background:rgba(230,224,233,.08)}
+.m3-icon-btn:active{background:rgba(230,224,233,.12)}
+.m3-icon-btn .mi{font-size:22px}
+
+.ripple{position:absolute;border-radius:50%;background:currentColor;
+  opacity:.22;transform:scale(0);animation:ripple .55s ease-out;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+.m3-chip{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;
+  border-radius:var(--sh-sm);border:1px solid var(--outline);
+  font-size:13px;font-weight:500;color:var(--on-surface-variant);
+  background:transparent;overflow:hidden;position:relative;
+  transition:background .2s, color .2s, border-color .2s;
+}
+.m3-chip:hover{background:rgba(202,196,208,.08)}
+.m3-chip.active{
+  background:var(--secondary-container);
+  color:var(--on-secondary-container);
+  border-color:transparent;
+}
+
+/* =========================================================
+   LAYOUT & TOP APP BAR
+   ========================================================= */
+.app{max-width:1380px;margin:0 auto;padding:0 0 90px}
+
+.topbar{
+  position:sticky;
+  /* В TMA верхний отступ чуть больше из-за системной кнопки "Закрыть" */
+  top:calc(12px + var(--tma-top));
+  z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 20px;
+  margin:12px 22px 20px;
+  border-radius:24px;
+}
+@media (max-width:960px) {
+  .topbar {
+    top: calc(8px + var(--tma-top));
+    margin: 8px 12px 16px;
+    padding: 10px 14px;
+  }
+}
+
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{
+  width:44px;height:44px;border-radius:var(--sh-full);flex-shrink:0;
+  display:grid;place-items:center;color:var(--on-primary);
+  background:var(--primary);box-shadow:var(--el-1);
+  overflow:hidden;
+}
+.logo .mi{font-size:24px;font-variation-settings:'FILL' 1}
+h1{font-size:20px;margin:0;letter-spacing:0;font-weight:400;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--on-surface-variant);font-weight:400}
+.actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex-shrink:0}
+
+main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start;padding:0 22px}
+@media (max-width:960px){main{grid-template-columns:1fr}}
+
+.sidebar{position:sticky;top:100px}
+@media (max-width:960px){.sidebar{position:static}}
+
+.m3-card{
+  background:var(--sc-low);border-radius:var(--sh-lg);padding:16px;margin-bottom:12px;
+  transition:background .3s;
+}
+.m3-card--elevated{background:var(--sc);box-shadow:var(--el-1)}
+.m3-card h2{
+  font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--on-surface-variant);margin:0 0 14px;
+}
+
+/* Dropzone */
+.dropzone{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:22px 12px;border-radius:var(--sh-md);cursor:pointer;text-align:center;
+  border:1px dashed var(--outline-variant);background:var(--sc);
+  transition:.2s;font-size:13px;color:var(--on-surface-variant);
+}
+.dropzone:hover,.dropzone.over{
+  border-color:var(--primary);background:var(--primary-container);
+  color:var(--on-primary-container);border-style:solid;
+}
+.dropzone .mi{font-size:32px;color:var(--primary)}
+.dropzone:hover .mi,.dropzone.over .mi{color:var(--on-primary-container)}
+
+.audio-info{
+  display:none;margin-top:12px;padding:12px 14px;border-radius:var(--sh-md);
+  background:var(--tertiary-container);color:var(--on-tertiary-container);
+  font-size:12.5px;
+}
+.audio-info.show{display:block}
+.audio-info b{display:block;font-size:13.5px;font-weight:500;margin-bottom:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Transport */
+.transport{display:flex;align-items:center;gap:12px;margin-top:4px}
+.play-btn{
+  width:48px;height:48px;border-radius:var(--sh-full);flex-shrink:0;
+  display:grid;place-items:center;color:var(--on-primary);
+  background:var(--primary);box-shadow:var(--el-1);
+  transition:transform .12s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.play-btn:hover{box-shadow:var(--el-2)}
+.play-btn:active{transform:scale(.94)}
+.play-btn .mi{font-size:24px;font-variation-settings:'FILL' 1}
+.time-display{
+  font-family:'Roboto Mono',monospace;font-size:12.5px;font-weight:500;
+  color:var(--on-surface-variant);min-width:74px;letter-spacing:-.02em;
+}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:var(--sh-full);
+  background:var(--surface-variant);outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--primary);cursor:pointer;box-shadow:0 0 0 0 var(--primary);transition:box-shadow .2s;
+}
+input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 8px rgba(208,188,255,.12)}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border:none;border-radius:50%;background:var(--primary);cursor:pointer;
+}
+
+/* TAP button */
+.tap-card{padding:14px}
+.tap-btn{
+  width:100%;padding:26px 0;border-radius:var(--sh-xl);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--on-primary);position:relative;overflow:hidden;
+  background:var(--primary);box-shadow:var(--el-2);
+  transition:transform .08s, box-shadow .2s;
+}
+.tap-btn:hover{box-shadow:var(--el-3)}
+.tap-btn:active{transform:scale(.98)}
+.tap-btn:disabled{background:var(--surface-variant);color:var(--on-surface-variant);
+  box-shadow:none;cursor:not-allowed;transform:none;opacity:.6}
+.tap-label{font-size:26px;font-weight:700;letter-spacing:.16em}
+.tap-hint{font-size:10.5px;font-weight:500;letter-spacing:.16em;opacity:.8}
+
+.tap-info{text-align:center;font-size:13px;color:var(--on-surface-variant);margin:14px 0 12px}
+.tap-info b{color:var(--on-surface);font-weight:500}
+.tap-actions{display:flex;gap:8px}
+.tap-actions .m3-btn{flex:1;padding:0 12px;height:36px;font-size:13px}
+
+/* Meta fields */
+.meta-grid{display:grid;gap:12px}
+.field{position:relative;display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11.5px;color:var(--on-surface-variant);font-weight:500;padding-left:4px}
+.field input{
+  width:100%;padding:14px 16px;border-radius:var(--sh-md);
+  background:var(--sc-high);border:1px solid transparent;
+  color:var(--on-surface);font-size:14px;outline:none;transition:background .2s, border-color .2s;
+}
+.field input:hover{background:var(--sc-highest)}
+.field input:focus{background:var(--sc-high);border-color:var(--primary);}
+
+/* Editor card */
+.editor-card{padding:18px}
+.editor-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.editor-head h2{font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;
+  color:var(--on-surface);margin:0;}
+.badge{
+  font-size:11.5px;font-weight:500;padding:5px 12px;border-radius:var(--sh-sm);
+  background:var(--secondary-container);color:var(--on-secondary-container);
+}
+textarea#lyricsInput{
+  width:100%;min-height:400px;
+  background:var(--sc);border:1px solid transparent;border-radius:var(--sh-md);
+  padding:18px;color:var(--on-surface);font-size:15px;line-height:1.7;
+  resize:vertical;outline:none;transition:border-color .2s, background .2s;
+}
+textarea#lyricsInput:focus{border-color:var(--primary);background:var(--sc-low)}
+textarea#lyricsInput::placeholder{color:var(--outline)}
+
+/* =========================================================
+   WAVEFORM
+   ========================================================= */
+.wave-card{background:var(--sc-low);border-radius:var(--sh-md);padding:10px;margin-bottom:14px;}
+@media (min-width:961px){
+  .wave-card{position:sticky;top:100px;z-index:5;background:var(--sc);box-shadow:var(--el-1)}
+}
+.wave-card.disabled .speed-group,
+.wave-card.disabled .ab-group{opacity:.4;pointer-events:none;filter:grayscale(.5)}
+#waveCanvas{width:100%;height:82px;border-radius:var(--sh-sm);display:block;
+  cursor:pointer;touch-action:none;background:var(--sc-lowest)}
+.wave-controls{display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-top:10px;flex-wrap:wrap}
+.speed-group{display:flex;gap:4px}
+.ab-group{display:flex;align-items:center;gap:6px}
+.ab-btn{
+  width:34px;height:32px;border-radius:var(--sh-sm);font-size:12.5px;font-weight:700;
+  background:transparent;color:var(--on-surface-variant);
+  border:1px solid var(--outline);transition:.15s;
+  display:grid;place-items:center;font-family:'Roboto Mono',monospace;
+}
+.ab-btn:hover{background:rgba(202,196,208,.08)}
+.ab-btn.active{color:var(--tertiary);border-color:var(--tertiary);background:var(--tertiary-container)}
+.ab-btn.clear{width:28px;border-color:transparent;font-family:'Roboto',sans-serif}
+.ab-btn.clear:hover{background:rgba(242,184,181,.1);color:var(--error)}
+.ab-info{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--on-surface-variant);
+  min-width:118px;text-align:right;letter-spacing:-.02em}
+
+/* =========================================================
+   LINE LIST
+   ========================================================= */
+.line-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;
+  padding-bottom:80px;
+}
+.line{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 12px;border-radius:var(--sh-md);
+  cursor:pointer;position:relative;overflow:hidden;transition:background .15s;
+}
+.line:hover{background:rgba(230,224,233,.05)}
+.line.current{background:var(--primary-container);color:var(--on-primary-container)}
+.line.current .ln-time{color:var(--on-primary-container)}
+.line.singing{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.line.singing .ln-time{color:var(--on-tertiary-container)}
+.line.singing .ln-text{font-weight:500}
+.ln-time{
+  font-family:'Roboto Mono',monospace;font-size:12px;font-weight:500;
+  color:var(--on-surface-variant);min-width:80px;flex-shrink:0;letter-spacing:-.03em;
+}
+.line.timed .ln-time{color:var(--primary)}
+.line.current.timed .ln-time{color:var(--on-primary-container)}
+.ln-text{font-size:14.5px;line-height:1.45;flex:1;min-width:0;overflow-wrap:anywhere}
+.ln-tools{display:flex;gap:2px;opacity:0;transition:opacity .15s}
+.line:hover .ln-tools{opacity:1}
+.ln-tools button{
+  width:28px;height:28px;border-radius:var(--sh-full);
+  display:grid;place-items:center;
+  color:var(--on-surface-variant);font-size:12.5px;transition:.15s;
+}
+.ln-tools button:hover{background:rgba(230,224,233,.14);color:var(--on-surface)}
+.ln-tools .mi{font-size:16px}
+
+.empty-state{text-align:center;padding:56px 20px;color:var(--on-surface-variant);font-size:14px;}
+.empty-state .mi{font-size:48px;margin-bottom:12px;opacity:.5;display:block}
+
+/* =========================================================
+   PREVIEW & MISC
+   ========================================================= */
+.preview{
+  position:fixed;inset:0;z-index:100;background:var(--surface);
+  display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s;
+  height:100vh;height:100dvh;
+}
+.preview.open{opacity:1;pointer-events:auto}
+.preview-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(14px + var(--tma-top)) 16px 14px;flex-shrink:0;
+}
+.preview-lines{
+  flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;
+  padding:32vh 24px;align-items:center;padding-bottom:calc(32vh + var(--tma-bottom));
+}
+.preview-lines::-webkit-scrollbar{width:0}
+.pv-line{
+  font-size:clamp(20px,2.8vw,32px);font-weight:500;text-align:center;
+  color:var(--on-surface-variant);cursor:pointer;line-height:1.4;
+  letter-spacing:-.01em;transition:color .3s, transform .3s;max-width:900px;opacity:.55;
+}
+.pv-line.active{color:var(--primary);transform:scale(1.06);opacity:1;font-weight:700;}
+.pv-line:hover{opacity:.85}
+
+.mobile-dock{display:none}
+.hidden{display:none !important}
+
+.theme-popover{
+  position:fixed;
+  top:calc(80px + var(--tma-top));
+  right:16px;z-index:80;
+  border-radius:24px;padding:16px;
+  opacity:0;transform:translateY(-8px) scale(.96);pointer-events:none;
+  transition:opacity .2s, transform .2s;transform-origin:top right;
+  width: max-content;
+}
+.theme-popover.open{opacity:1;transform:none;pointer-events:auto}
+.theme-popover h3{margin:0 0 10px;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--on-surface-variant);font-weight:500;}
+.theme-dots{display:flex;gap:10px}
+.theme-dot{
+  width:32px;height:32px;border-radius:var(--sh-full);
+  position:relative;transition:transform .15s;box-shadow:0 0 0 0 transparent;
+}
+.theme-dot::after{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:currentColor;opacity:0;transition:opacity .15s;}
+.theme-dot:hover{transform:scale(1.1)}
+.theme-dot.active::after{opacity:.15}
+.theme-dot.active{box-shadow:0 0 0 2px var(--sc-high), 0 0 0 4px currentColor}
+
+@media (max-width:960px) {
+  .theme-popover {
+    top: calc(70px + var(--tma-top));
+    right: 12px;
+    left: 12px;
+    margin: 0 auto;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+  }
+  .theme-dots {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 280px;
+  }
+}
+
+.overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(20,18,24,.6);
+  backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;
+}
+.overlay.show{display:grid}
+.overlay-card{
+  border-radius:var(--sh-xl);
+  padding:32px 28px;display:flex;flex-direction:column;align-items:center;
+  gap:18px;font-size:14px;text-align:center;max-width:320px;
+}
+.overlay-card .hint{font-size:12px;color:var(--on-surface-variant);line-height:1.5}
+.spinner{width:36px;height:36px;border-radius:50%;border:3px solid var(--surface-variant);
+  border-top-color:var(--primary);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast{
+  position:fixed;bottom:calc(24px + var(--tma-bottom));left:50%;z-index:300;
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  background:var(--sc-highest);color:var(--on-surface);
+  padding:14px 22px;border-radius:var(--sh-sm);font-size:13.5px;font-weight:500;
+  box-shadow:var(--el-3);transition:opacity .25s, transform .25s;
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media (max-width:960px){
+  .app{padding:0 0 calc(140px + var(--tma-bottom))}
+  
+  .brand{gap:10px;flex:1;min-width:0}
+  .logo{width:36px;height:36px}
+  .logo .mi{font-size:20px}
+  h1{font-size:17px}
+  .brand p{display:none}
+  
+  .actions{gap:2px;flex-shrink:0}
+  .actions .m3-btn--text{display:none}
+  .actions .m3-btn--filled{padding:0 16px;height:34px;font-size:12.5px}
+  .actions .m3-btn--filled .mi{font-size:16px}
+  .actions .m3-icon-btn{width:34px;height:34px}
+  .actions .m3-icon-btn .mi{font-size:20px}
+
+  main{padding:0 12px;gap:10px}
+  .m3-card{padding:14px;border-radius:var(--sh-md);margin-bottom:10px}
+  textarea#lyricsInput{min-height:200px;padding:14px;font-size:15px}
+  .field input{font-size:16px;padding:12px 14px}
+  .editor-head h2{font-size:15px}
+  .editor-head .m3-btn{height:34px;padding:0 12px;font-size:12.5px}
+  .sidebar .transport-card,.sidebar .tap-card{display:none}
+  #waveCanvas{height:66px}
+  .ab-info{font-size:10px;min-width:auto;text-align:left}
+  
+  .line-list{padding-bottom:120px}
+
+  .mobile-dock{
+    display:flex;
+    position:fixed;
+    bottom:calc(12px + var(--tma-bottom));
+    left:12px;
+    right:12px;
+    z-index:50;
+    flex-direction:column;gap:6px;
+    padding:8px 12px;
+    border-radius:24px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .dock-seek{width:100%;height:6px}
+  .dock-seek::-webkit-slider-thumb{width:18px;height:18px}
+  .dock-seek::-moz-range-thumb{width:18px;height:18px}
+  
+  .dock-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  
+  .dock-btn{
+    width:44px;height:44px;border-radius:var(--sh-full);flex-shrink:0;
+    display:grid;place-items:center;color:var(--on-surface-variant);transition:background .15s;
+  }
+  .dock-btn:active{background:rgba(230,224,233,.12)}
+  .dock-btn .mi{font-size:22px}
+  
+  .dock-time{
+    font-family:'Roboto Mono',monospace;font-size:12px;font-weight:500;
+    color:var(--on-surface-variant);min-width:64px;text-align:center;letter-spacing:-.03em;
+  }
+  
+  .dock-tap{
+    flex:1;height:44px;border-radius:var(--sh-full);
+    background:var(--primary);color:var(--on-primary);
+    font-weight:700;font-size:15px;letter-spacing:.14em;
+    transition:transform .08s;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    margin: 0 4px;
+  }
+  .dock-tap:active{transform:scale(.97)}
+  .dock-tap:disabled{opacity:.35;background:var(--surface-variant);color:var(--on-surface-variant)}
+
+  .preview-lines{padding:30vh 18px calc(30vh + var(--tma-bottom));gap:16px}
+  .pv-line{font-size:clamp(22px,6vw,30px);padding:6px 0}
+}
+
+@media (hover:none){
+  .ln-tools{opacity:1}
+  .ln-tools button{width:34px;height:34px}
+  .line{padding:12px 10px;gap:10px}
+}
+@media (hover:none) and (max-width:960px){
+  .line{flex-wrap:wrap;gap:6px}
+  .ln-text{flex:1 1 100%;order:1;font-size:15px}
+  .ln-time{order:0}
+  .ln-tools{order:2;margin-left:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar liquid-glass">
+    <div class="brand">
+      <div class="logo"><span class="mi">music_note</span></div>
+      <div style="min-width:0">
+        <h1>LRC Studio</h1>
+        <p>Караоке-тайминги за пару минут</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="m3-icon-btn" id="btnTheme" title="Тема">
+        <span class="mi">palette</span>
+      </button>
+      <button class="m3-btn m3-btn--text" id="btnPreview">
+        <span class="mi">play_arrow</span>Превью
+      </button>
+      <button class="m3-btn m3-btn--text" id="btnCopy">
+        <span class="mi">content_copy</span>Копировать
+      </button>
+      <button class="m3-btn m3-btn--filled" id="btnDownload">
+        <span class="mi">download</span>Скачать
+      </button>
+    </div>
+  </header>
+
+  <div class="theme-popover liquid-glass" id="themePopover">
+    <h3>Цвет</h3>
+    <div class="theme-dots" id="themeDots">
+      <button class="theme-dot" data-theme="purple" style="background:#D0BCFF;color:#D0BCFF" title="Purple"></button>
+      <button class="theme-dot" data-theme="blue"   style="background:#A8C7FA;color:#A8C7FA" title="Blue"></button>
+      <button class="theme-dot" data-theme="teal"   style="background:#84D5C7;color:#84D5C7" title="Teal"></button>
+      <button class="theme-dot" data-theme="green"  style="background:#B1D18F;color:#B1D18F" title="Green"></button>
+      <button class="theme-dot" data-theme="yellow" style="background:#E8C547;color:#E8C547" title="Yellow"></button>
+      <button class="theme-dot" data-theme="orange" style="background:#FFB787;color:#FFB787" title="Orange"></button>
+      <button class="theme-dot" data-theme="pink"   style="background:#FFB3B4;color:#FFB3B4" title="Pink"></button>
+      <button class="theme-dot" data-theme="crimson"style="background:#F2B8B5;color:#F2B8B5" title="Crimson"></button>
+    </div>
+  </div>
+
+  <main>
+    <aside class="sidebar">
+      <section class="m3-card">
+        <h2>Аудио</h2>
+        <label class="dropzone" id="dropzone">
+          <input type="file" accept="audio/*" id="audioInput" hidden>
+          <span class="mi">audio_file</span>
+          <span>Перетащи трек или нажми</span>
+        </label>
+        <div class="audio-info" id="audioInfo">
+          <b id="audioName">—</b>
+          <span id="audioMeta"></span>
+        </div>
+      </section>
+
+      <section class="m3-card transport-card">
+        <h2>Плеер</h2>
+        <div class="transport">
+          <button class="play-btn m3-ripple" id="btnPlay">
+            <span class="mi">play_arrow</span>
+          </button>
+          <span class="time-display" id="timeDisplay">00:00.00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0">
+        </div>
+      </section>
+
+      <section class="m3-card tap-card">
+        <button class="tap-btn m3-ripple" id="btnTap">
+          <span class="tap-label">TAP</span>
+          <span class="tap-hint">ПРОБЕЛ</span>
+        </button>
+        <div class="tap-info">Строка <b id="curNum">0</b> из <b id="totalNum">0</b></div>
+        <div class="tap-actions">
+          <button class="m3-btn m3-btn--outlined" id="btnUndo">
+            <span class="mi">undo</span>Отменить
+          </button>
+          <button class="m3-btn m3-btn--outlined" id="btnReset">
+            <span class="mi">restart_alt</span>Сброс
+          </button>
+        </div>
+        <button class="m3-btn m3-btn--tonal" id="btnAuto2" style="width:100%;margin-top:10px">
+          <span class="mi">auto_awesome</span>AI-тайминг
+        </button>
+      </section>
+
+      <section class="m3-card">
+        <h2>Метаданные</h2>
+        <div class="meta-grid">
+          <div class="field"><label>Название</label><input id="metaTi" placeholder="Название песни"></div>
+          <div class="field"><label>Исполнитель</label><input id="metaAr" placeholder="Artist"></div>
+          <div class="field"><label>Альбом</label><input id="metaAl" placeholder="Album"></div>
+          <div class="field"><label>Смещение (мс)</label><input id="metaOffset" type="number" value="0" step="50"></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="m3-card m3-card--elevated editor-card">
+      <div id="importView">
+        <div class="editor-head">
+          <h2>Вставь текст песни</h2>
+          <span class="badge">одна строка = одна строка караоке</span>
+        </div>
+        <textarea id="lyricsInput" placeholder="Здесь будет текст твоей песни...
+
+Каждая строка станет отдельной строкой караоке.
+Можно вставить и готовый .lrc — тайминги распознаются автоматически."></textarea>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="m3-btn m3-btn--filled" id="btnImport">
+            <span class="mi">arrow_forward</span>Создать строки
+          </button>
+          <button class="m3-btn m3-btn--tonal" id="btnSample">
+            <span class="mi">lightbulb</span>Пример
+          </button>
+        </div>
+      </div>
+
+      <div id="timingView" class="hidden">
+        <div class="editor-head">
+          <h2>Тайминги</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="m3-btn m3-btn--tonal" id="btnAuto">
+              <span class="mi">auto_awesome</span>AI-тайминг
+            </button>
+            <button class="m3-btn m3-btn--outlined" id="btnBackText">
+              <span class="mi">edit</span>Текст
+            </button>
+            <button class="m3-btn m3-btn--outlined" id="btnAddLine">
+              <span class="mi">add</span>Строка
+            </button>
+          </div>
+        </div>
+
+        <div class="wave-card disabled" id="waveCard">
+          <canvas id="waveCanvas"></canvas>
+          <div class="wave-controls">
+            <div class="speed-group">
+              <button class="m3-chip" data-speed="0.5">0.5×</button>
+              <button class="m3-chip" data-speed="0.75">0.75×</button>
+              <button class="m3-chip active" data-speed="1">1×</button>
+            </div>
+            <div class="ab-group">
+              <button class="ab-btn" id="btnSetA" title="Точка A">A</button>
+              <button class="ab-btn" id="btnSetB" title="Точка B">B</button>
+              <button class="ab-btn clear" id="btnClearAB" title="Убрать петлю">
+                <span class="mi" style="font-size:16px">close</span>
+              </button>
+              <span class="ab-info" id="abInfo">A-B: —</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="line-list" id="lineList"></ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="preview" id="preview">
+  <div class="preview-bar">
+    <button class="m3-icon-btn" id="btnClosePreview">
+      <span class="mi">close</span>
+    </button>
+    <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface-variant);font-weight:500">Караоке-превью</span>
+    <span style="width:40px"></span>
+  </div>
+  <div class="preview-lines" id="previewLines"></div>
+</div>
+
+<div class="mobile-dock liquid-glass" id="mobileDock">
+  <input type="range" id="mSeek" class="dock-seek" min="0" max="1000" value="0">
+  <div class="dock-row">
+    <button class="dock-btn" id="mPlay"><span class="mi">play_arrow</span></button>
+    <span class="dock-time" id="mTime">00:00.00</span>
+    <button class="dock-tap" id="mTap" disabled>TAP</button>
+    <button class="dock-btn" id="mUndo"><span class="mi">undo</span></button>
+    <button class="dock-btn" id="mPreview"><span class="mi">visibility</span></button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-card liquid-glass">
+    <div class="spinner"></div>
+    <div id="overlayText">Анализирую аудио…</div>
+    <div class="hint" id="overlayHint">Это может занять несколько секунд</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   TELEGRAM MINI APP INIT
+   ========================================================= */
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  // Включаем вибрацию при нажатии (если поддерживается)
+  if (tg.HapticFeedback) {
+    tg.HapticFeedback.impactOccurred('light');
+  }
+  // Настраиваем цвет верхней панели Telegram
+  if (tg.setHeaderColor) tg.setHeaderColor('#141218');
+  if (tg.setBackgroundColor) tg.setBackgroundColor('#141218');
+  
+  // Отключаем свайп вниз, чтобы случайно не закрыть приложение при скролле
+  if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+}
+
+/* Хелпер для вибрации */
+function haptic(type = 'light') {
+  if (!tg || !tg.HapticFeedback) return;
+  try {
+    if (type === 'light') tg.HapticFeedback.impactOccurred('light');
+    if (type === 'medium') tg.HapticFeedback.impactOccurred('medium');
+    if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+    if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
+  } catch(e){}
+}
+
+/* =========================================================
+   FIX: Объявляем $ в самом начале
+   ========================================================= */
+const $ = s => document.querySelector(s);
+
+/* =========================================================
+   THEME PICKER
+   ========================================================= */
+const themeBtn = $('#btnTheme');
+const themePop = $('#themePopover');
+
+function applyTheme(name){
+  document.documentElement.setAttribute('data-theme', name);
+  document.querySelectorAll('.theme-dot').forEach(d => {
+    d.classList.toggle('active', d.dataset.theme === name);
+  });
+  try { localStorage.setItem('lrc-theme', name); } catch {}
+  requestAnimationFrame(() => drawWaveStatic());
+}
+
+function initThemePicker(){
+  let saved = 'purple';
+  try { saved = localStorage.getItem('lrc-theme') || 'purple'; } catch {}
+  applyTheme(saved);
+
+  themeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    themePop.classList.toggle('open');
+    haptic('light');
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!themePop.contains(e.target) && !themeBtn.contains(e.target)){
+      themePop.classList.remove('open');
+    }
+  });
+  document.querySelectorAll('.theme-dot').forEach(d => {
+    d.addEventListener('click', () => {
+      applyTheme(d.dataset.theme);
+      themePop.classList.remove('open');
+      haptic('light');
+    });
+  });
+}
+
+/* =========================================================
+   RIPPLE
+   ========================================================= */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.m3-ripple, .m3-btn, .m3-icon-btn, .m3-chip, .line, .play-btn, .tap-btn, .dock-btn, .dock-tap');
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  const size = Math.max(rect.width, rect.height) * 1.8;
+  r.style.width = r.style.height = size + 'px';
+  r.style.left = (e.clientX - rect.left - size/2) + 'px';
+  r.style.top = (e.clientY - rect.top - size/2) + 'px';
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  if (getComputedStyle(el).overflow !== 'hidden') el.style.overflow = 'hidden';
+  el.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+}, true);
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let lines = [];
+let current = 0;
+let undoStack = [];
+let meta = { ti:'', ar:'', al:'', offset:0 };
+
+let audioLoaded = false;
+let audioFile = null;
+let audioURL = null;
+const audio = new Audio();
+audio.preload = 'auto';
+
+let vPlaying = false, vBase = 0, vStart = 0;
+
+let lineEls = [];
+let lastSingingIdx = -1;
+let previewOpen = false;
+let pvEls = [];
+let pvActive = -1;
+let draggingSeek = false;
+
+let decodedBuffer = null;
+let decodedPromise = null;
+let waveformPeaks = null;
+let waveformDur = 0;
+let detectedSegments = [];
+let loopA = null, loopB = null;
+let playbackSpeed = 1;
+let draggingWave = false;
+
+let waveCanvas, waveCtx, waveStatic, waveStaticCtx;
+let waveWidth = 0, waveHeight = 0, waveDPR = 1;
+
+/* =========================================================
+   TIME HELPERS
+   ========================================================= */
+function getTime(){
+  if (audioLoaded) return audio.currentTime || 0;
+  return vBase + (vPlaying ? (performance.now() - vStart) / 1000 : 0);
+}
+function isPlaying(){ return audioLoaded ? !audio.paused : vPlaying; }
+function fmtShort(t){
+  if (t == null || isNaN(t)) return '--:--.--';
+  const m = Math.floor(t / 60), s = Math.floor(t % 60), cs = Math.floor((t % 1) * 100);
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+}
+function fmtLRC(t){
+  const m = Math.floor(t / 60), s = Math.floor(t % 60), cs = Math.floor((t % 1) * 100);
+  return `[${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}]`;
+}
+function getDuration(){
+  if (audioLoaded && audio.duration && !isNaN(audio.duration)) return audio.duration;
+  const last = lines.reduce((a,l) => l.time != null ? Math.max(a, l.time) : a, 0);
+  return Math.max(last + 10, 60);
+}
+
+/* =========================================================
+   TRANSPORT
+   ========================================================= */
+function togglePlay(){
+  if (audioLoaded){
+    if (audio.paused) audio.play().catch(()=>{});
+    else audio.pause();
+  } else {
+    if (vPlaying){ vBase += (performance.now() - vStart)/1000; vPlaying = false; }
+    else { vStart = performance.now(); vPlaying = true; }
+  }
+  updateTransportUI();
+  haptic('light');
+}
+function seekTo(t){
+  t = Math.max(0, t);
+  if (audioLoaded) audio.currentTime = t;
+  else { vBase = t; vStart = performance.now(); }
+}
+function updateTransportUI(){
+  const playing = isPlaying();
+  const icon = playing ? 'pause' : 'play_arrow';
+  const pb = $('#btnPlay').querySelector('.mi');
+  if (pb) pb.textContent = icon;
+  const mp = $('#mPlay').querySelector('.mi');
+  if (mp) mp.textContent = icon;
+  const t = fmtShort(getTime());
+  $('#timeDisplay').textContent = t;
+  $('#mTime').textContent = t;
+  if (!draggingSeek){
+    const v = Math.min(1000, (getTime() / getDuration()) * 1000);
+    $('#seek').value = v;
+    $('#mSeek').value = v;
+  }
+}
+audio.addEventListener('play', updateTransportUI);
+audio.addEventListener('pause', updateTransportUI);
+$('#btnPlay').addEventListener('click', togglePlay);
+$('#mPlay').addEventListener('click', togglePlay);
+$('#seek').addEventListener('input', e => seekTo(getDuration() * e.target.value / 1000));
+$('#mSeek').addEventListener('input', e => seekTo(getDuration() * e.target.value / 1000));
+
+function bindDragStart(el){
+  el.addEventListener('pointerdown', ()=> draggingSeek = true);
+  el.addEventListener('touchstart', ()=> draggingSeek = true, {passive:true});
+}
+bindDragStart($('#seek'));
+bindDragStart($('#mSeek'));
+window.addEventListener('pointerup', ()=> draggingSeek = false);
+window.addEventListener('touchend', ()=> draggingSeek = false);
+
+/* =========================================================
+   MAIN LOOP
+   ========================================================= */
+function tick(){
+  updateTransportUI();
+  const t = getTime();
+  if (loopA != null && loopB != null){
+    if (audioLoaded){ if (audio.currentTime >= loopB) audio.currentTime = loopA; }
+    else { if (t >= loopB) seekTo(loopA); }
+  }
+  updateSinging(t);
+  if (previewOpen) updatePreviewHighlight(t);
+  if (waveCtx) drawWaveDynamic();
+  requestAnimationFrame(tick);
+}
+
+function updateSinging(t){
+  let idx = -1;
+  for (let i = 0; i < lines.length; i++){
+    if (lines[i].time != null && lines[i].time <= t) idx = i;
+  }
+  if (idx === lastSingingIdx) return;
+  if (lastSingingIdx >= 0 && lineEls[lastSingingIdx]) lineEls[lastSingingIdx].classList.remove('singing');
+  lastSingingIdx = idx;
+  if (idx >= 0 && lineEls[idx]) lineEls[idx].classList.add('singing');
+}
+
+/* =========================================================
+   AUDIO LOADING
+   ========================================================= */
+function loadAudio(file){
+  if (!file || !file.type.startsWith('audio')) return;
+  if (audioURL) URL.revokeObjectURL(audioURL);
+  audioURL = URL.createObjectURL(file);
+  audio.src = audioURL;
+  audioLoaded = true;
+  audioFile = file;
+  vPlaying = false;
+  decodedBuffer = null; decodedPromise = null;
+  waveformPeaks = null; waveformDur = 0;
+  detectedSegments = [];
+  loopA = null; loopB = null;
+  updateABInfo(); drawWaveStatic();
+  $('#waveCard').classList.remove('disabled');
+  $('#audioInfo').classList.add('show');
+  $('#audioName').textContent = file.name;
+  audio.addEventListener('loadedmetadata', () => {
+    $('#audioMeta').textContent = `Длительность: ${fmtShort(audio.duration)} · ${(file.size/1048576).toFixed(1)} МБ`;
+    audio.playbackRate = playbackSpeed;
+  }, { once: true });
+  audio.play().catch(()=>{});
+  updateTransportUI();
+  toast('Трек загружен');
+  haptic('success');
+  computeWaveform(file);
+}
+
+$('#audioInput').addEventListener('change', e => {
+  if (e.target.files[0]) loadAudio(e.target.files[0]);
+});
+['dragenter','dragover'].forEach(ev =>
+  document.addEventListener(ev, e => { e.preventDefault(); $('#dropzone').classList.add('over'); })
+);
+['dragleave','drop'].forEach(ev =>
+  document.addEventListener(ev, e => { e.preventDefault(); if (ev === 'drop' || e.target === document.documentElement) $('#dropzone').classList.remove('over'); })
+);
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if (!f) return;
+  if (f.type.startsWith('audio')) loadAudio(f);
+  else if (f.name.endsWith('.lrc') || f.name.endsWith('.txt')){
+    f.text().then(txt => {
+      $('#lyricsInput').value = txt;
+      showImportView();
+      toast('Текст загружен — нажми «Создать строки»');
+    });
+  }
+});
+$('#dropzone').addEventListener('click', () => $('#audioInput').click());
+
+/* =========================================================
+   AUDIO DECODE
+   ========================================================= */
+async function ensureDecoded(file){
+  if (decodedBuffer) return decodedBuffer;
+  if (decodedPromise) return decodedPromise;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new Ctx();
+  decodedPromise = (async () => {
+    try {
+      const ab = await file.arrayBuffer();
+      decodedBuffer = await ctx.decodeAudioData(ab);
+      return decodedBuffer;
+    } finally {
+      try { await ctx.close(); } catch {}
+      decodedPromise = null;
+    }
+  })();
+  return decodedPromise;
+}
+
+/* =========================================================
+   WAVEFORM
+   ========================================================= */
+function initWaveform(){
+  waveCanvas = $('#waveCanvas');
+  waveCtx = waveCanvas.getContext('2d');
+  waveStatic = document.createElement('canvas');
+  waveStaticCtx = waveStatic.getContext('2d');
+  resizeWaveform();
+  if (window.ResizeObserver){
+    new ResizeObserver(resizeWaveform).observe(waveCanvas);
+  }
+  waveCanvas.addEventListener('pointerdown', e => {
+    if (!waveformPeaks) return;
+    draggingWave = true;
+    try { waveCanvas.setPointerCapture(e.pointerId); } catch {}
+    seekFromWave(e);
+  });
+  waveCanvas.addEventListener('pointermove', e => { if (draggingWave) seekFromWave(e); });
+  const stop = () => draggingWave = false;
+  waveCanvas.addEventListener('pointerup', stop);
+  waveCanvas.addEventListener('pointercancel', stop);
+  window.addEventListener('pointerup', stop);
+}
+
+function resizeWaveform(){
+  if (!waveCanvas) return;
+  const rect = waveCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  waveDPR = window.devicePixelRatio || 1;
+  waveWidth = rect.width;
+  waveHeight = rect.height;
+  waveCanvas.width = Math.round(waveWidth * waveDPR);
+  waveCanvas.height = Math.round(waveHeight * waveDPR);
+  waveStatic.width = waveCanvas.width;
+  waveStatic.height = waveCanvas.height;
+  waveCtx.setTransform(waveDPR, 0, 0, waveDPR, 0, 0);
+  waveStaticCtx.setTransform(waveDPR, 0, 0, waveDPR, 0, 0);
+  drawWaveStatic();
+}
+
+function seekFromWave(e){
+  if (!waveformPeaks || !waveformDur) return;
+  const rect = waveCanvas.getBoundingClientRect();
+  const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+  seekTo((x / rect.width) * waveformDur);
+}
+
+async function computeWaveform(file){
+  if (!file) return;
+  try {
+    const buf = await ensureDecoded(file);
+    const ch = buf.getChannelData(0);
+    const count = Math.min(4000, Math.max(200, Math.floor(ch.length / 512)));
+    const blockSize = Math.max(1, Math.floor(ch.length / count));
+    const peaks = new Float32Array(count);
+    let peakMax = 0;
+    for (let i = 0; i < count; i++){
+      let max = 0;
+      const s = i * blockSize;
+      const e = Math.min(ch.length, s + blockSize);
+      for (let j = s; j < e; j++){
+        const v = Math.abs(ch[j]);
+        if (v > max) max = v;
+      }
+      peaks[i] = max;
+      if (max > peakMax) peakMax = max;
+    }
+    if (peakMax > 0) for (let i = 0; i < count; i++) peaks[i] /= peakMax;
+    waveformPeaks = peaks;
+    waveformDur = buf.duration;
+    drawWaveStatic();
+  } catch(e){
+    console.error('Waveform decode failed', e);
+    toast('Не удалось построить волну');
+  }
+}
+
+function themeColor(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function hexToRgba(colorStr, a){
+  if (!colorStr) return `rgba(208,188,255,${a})`;
+  colorStr = colorStr.trim();
+  if (colorStr.startsWith('rgb')){
+    const match = colorStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+      return `rgba(${match[1]},${match[2]},${match[3]},${a})`;
+    }
+    return colorStr;
+  }
+  if (colorStr[0] === '#'){
+    const h = colorStr.slice(1);
+    const r = parseInt(h.length === 3 ? h[0]+h[0] : h.slice(0,2), 16);
+    const g = parseInt(h.length === 3 ? h[1]+h[1] : h.slice(2,4), 16);
+    const b = parseInt(h.length === 3 ? h[2]+h[2] : h.slice(4,6), 16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+  return `rgba(208,188,255,${a})`;
+}
+
+function drawWaveStatic(){
+  if (!waveStaticCtx) return;
+  const w = waveWidth, h = waveHeight;
+  if (!w || !h) return;
+  const ctx = waveStaticCtx;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = themeColor('--sc-lowest') || '#0F0D13';
+  ctx.fillRect(0, 0, w, h);
+
+  if (!waveformPeaks){
+    ctx.fillStyle = themeColor('--outline');
+    ctx.font = '500 13px Roboto, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Загрузи аудио, чтобы увидеть волну', w/2, h/2);
+    return;
+  }
+
+  const dur = waveformDur;
+  const mid = h / 2;
+  const amp = h * 0.42;
+
+  if (loopA != null && loopB != null && dur){
+    const ax = (loopA / dur) * w;
+    const bx = (loopB / dur) * w;
+    ctx.fillStyle = 'rgba(255,77,141,0.14)';
+    ctx.fillRect(ax, 0, bx - ax, h);
+    const ter = themeColor('--tertiary') || '#EFB8C8';
+    ctx.strokeStyle = ter;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(ax, 0); ctx.lineTo(ax, h);
+    ctx.moveTo(bx, 0); ctx.lineTo(bx, h);
+    ctx.stroke();
+    ctx.fillStyle = ter;
+    ctx.font = '700 9px "Roboto Mono", monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('A', ax + 3, 3);
+    ctx.textAlign = 'right';
+    ctx.fillText('B', bx - 3, 3);
+  }
+
+  if (detectedSegments.length && dur){
+    ctx.fillStyle = 'rgba(160,200,255,0.10)';
+    detectedSegments.forEach(s => {
+      const sx = (s.start / dur) * w;
+      const sw = ((s.end - s.start) / dur) * w;
+      ctx.fillRect(sx, 0, sw, h);
+    });
+  }
+
+  const peaks = waveformPeaks;
+  const N = peaks.length;
+  const step = w / N;
+  const primary = themeColor('--primary') || '#D0BCFF';
+  for (let i = 0; i < N; i++){
+    const x = i * step;
+    const barH = Math.max(1, peaks[i] * amp * 2);
+    ctx.fillStyle = hexToRgba(primary, 0.72);
+    ctx.fillRect(x, mid - barH / 2, Math.max(1, step + 0.4), barH);
+  }
+
+  const accent = themeColor('--tertiary') || '#EFB8C8';
+  const dim = hexToRgba(themeColor('--on-surface-variant') || '#CAC4D0', 0.22);
+  lines.forEach((l, i) => {
+    if (l.time == null) return;
+    const x = (l.time / dur) * w;
+    const isCur = i === current;
+    ctx.fillStyle = isCur ? accent : dim;
+    const lw = isCur ? 2.5 : 1;
+    ctx.fillRect(x - lw/2, 0, lw, h);
+  });
+}
+
+function drawWaveDynamic(){
+  if (!waveCtx) return;
+  const w = waveWidth, h = waveHeight;
+  if (!w || !h) return;
+  const ctx = waveCtx;
+  ctx.clearRect(0, 0, w, h);
+  if (waveStatic.width && waveStatic.height){
+    ctx.drawImage(waveStatic, 0, 0, w, h);
+  }
+  if (!waveformPeaks || !waveformDur) return;
+
+  const t = Math.min(getTime(), waveformDur);
+  const px = (t / waveformDur) * w;
+
+  ctx.fillStyle = 'rgba(160,200,255,0.08)';
+  ctx.fillRect(0, 0, px, h);
+
+  if (lastSingingIdx >= 0 && lines[lastSingingIdx] && lines[lastSingingIdx].time != null){
+    const sx = (lines[lastSingingIdx].time / waveformDur) * w;
+    const ter = themeColor('--tertiary') || '#EFB8C8';
+    ctx.fillStyle = ter;
+    ctx.fillRect(sx - 1.5, 0, 3, h);
+  }
+
+  const play = themeColor('--primary') || '#D0BCFF';
+  ctx.fillStyle = play;
+  ctx.shadowColor = play;
+  ctx.shadowBlur = 8;
+  ctx.fillRect(px - 1, 0, 2, h);
+  ctx.shadowBlur = 0;
+}
+
+/* =========================================================
+   SPEED + A-B
+   ========================================================= */
+function setSpeed(s){
+  playbackSpeed = s;
+  if (audioLoaded) audio.playbackRate = s;
+  document.querySelectorAll('.m3-chip[data-speed]').forEach(b => {
+    b.classList.toggle('active', parseFloat(b.dataset.speed) === s);
+  });
+  haptic('light');
+}
+document.querySelectorAll('.m3-chip[data-speed]').forEach(b => {
+  b.addEventListener('click', () => setSpeed(parseFloat(b.dataset.speed)));
+});
+
+function updateABInfo(){
+  const el = $('#abInfo');
+  const a = loopA != null ? fmtShort(loopA) : '—';
+  const b = loopB != null ? fmtShort(loopB) : '—';
+  el.textContent = `A-B: ${a} ${b}`;
+  $('#btnSetA').classList.toggle('active', loopA != null);
+  $('#btnSetB').classList.toggle('active', loopB != null);
+}
+$('#btnSetA').addEventListener('click', () => {
+  loopA = getTime();
+  if (loopB != null && loopB <= loopA) loopB = null;
+  updateABInfo(); drawWaveStatic();
+  haptic('light');
+});
+$('#btnSetB').addEventListener('click', () => {
+  loopB = getTime();
+  if (loopA != null && loopA >= loopB) loopA = null;
+  updateABInfo(); drawWaveStatic();
+  haptic('light');
+});
+$('#btnClearAB').addEventListener('click', () => {
+  loopA = null; loopB = null;
+  updateABInfo(); drawWaveStatic();
+  haptic('light');
+});
+
+/* =========================================================
+   RENDER LINES
+   ========================================================= */
+function renderLines(){
+  const ul = $('#lineList');
+  ul.innerHTML = '';
+  lineEls = [];
+
+  if (!lines.length){
+    ul.innerHTML = '<li class="empty-state"><span class="mi">queue_music</span>Строк пока нет</li>';
+    lastSingingIdx = -1;
+    updateTapInfo();
+    drawWaveStatic();
+    return;
+  }
+
+  lines.forEach((line, i) => {
+    const li = document.createElement('li');
+    li.className = 'line' +
+      (i === current ? ' current' : '') +
+      (line.time != null ? ' timed' : '');
+
+    const time = document.createElement('span');
+    time.className = 'ln-time';
+    time.textContent = fmtShort(line.time);
+
+    const txt = document.createElement('span');
+    txt.className = 'ln-text';
+    txt.textContent = line.text || ' ';
+
+    const tools = document.createElement('span');
+    tools.className = 'ln-tools';
+    tools.innerHTML = '<button data-a="-">−</button>' +
+                      '<button data-a="+">+</button>' +
+                      '<button data-a="x"><span class="mi">close</span></button>';
+    tools.addEventListener('click', e => {
+      e.stopPropagation();
+      const a = e.target.closest('button')?.dataset.a;
+      if (!a) return;
+      if (a === 'x') line.time = null;
+      else if (line.time != null) line.time = Math.max(0, line.time + (a === '-' ? -0.05 : 0.05));
+      else line.time = Math.max(0, getTime() + (a === '-' ? -0.05 : 0.05));
+      save(); renderLines();
+      haptic('light');
+    });
+
+    li.append(time, txt, tools);
+    li.addEventListener('click', () => {
+      current = i;
+      save(); renderLines();
+      haptic('light');
+    });
+
+    ul.appendChild(li);
+    lineEls.push(li);
+  });
+
+  lastSingingIdx = -1;
+  updateTapInfo();
+  drawWaveStatic();
+}
+
+function updateTapInfo(){
+  $('#curNum').textContent = lines.length ? Math.min(current + 1, lines.length) : 0;
+  $('#totalNum').textContent = lines.length;
+  const disabled = lines.length === 0 || current >= lines.length;
+  $('#btnTap').disabled = disabled;
+  $('#mTap').disabled = disabled;
+}
+function scrollCurrentIntoView(){
+  const el = lineEls[Math.min(current, lineEls.length - 1)];
+  if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+/* =========================================================
+   TAPPING
+   ========================================================= */
+function pushUndo(){
+  undoStack.push({ lines: lines.map(l => ({...l})), current });
+  if (undoStack.length > 200) undoStack.shift();
+}
+function doTap(){
+  if (!lines.length) return toast('Сначала добавь текст песни');
+  if (current >= lines.length) return toast('Все строки уже отмечены');
+  pushUndo();
+  lines[current].time = getTime();
+  current++;
+  save(); renderLines();
+  scrollCurrentIntoView();
+  haptic('medium'); // Сильная вибрация при тапе
+}
+function undo(){
+  if (!undoStack.length) return toast('Нечего отменять');
+  const s = undoStack.pop();
+  lines = s.lines; current = s.current;
+  save(); renderLines();
+  haptic('light');
+}
+function resetTimings(){
+  if (!lines.length) return;
+  pushUndo();
+  lines.forEach(l => l.time = null);
+  current = 0;
+  save(); renderLines();
+  toast('Тайминги сброшены');
+  haptic('light');
+}
+$('#btnTap').addEventListener('click', doTap);
+$('#mTap').addEventListener('click', doTap);
+$('#btnUndo').addEventListener('click', undo);
+$('#mUndo').addEventListener('click', undo);
+$('#btnReset').addEventListener('click', resetTimings);
+
+/* =========================================================
+   IMPORT / PARSE
+   ========================================================= */
+function tryParseLRC(text){
+  const re = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+  const out = [];
+  let hasTime = false;
+  text.split('\n').forEach(raw => {
+    const line = raw.trim();
+    if (!line) return;
+    const tag = line.match(/^\[(ti|ar|al|by|offset):(.*)\]$/i);
+    if (tag){
+      const k = tag[1].toLowerCase();
+      const v = tag[2].trim();
+      if (k === 'offset') meta.offset = parseInt(v, 10) || 0;
+      else meta[k] = v;
+      return;
+    }
+    const times = [];
+    let m;
+    re.lastIndex = 0;
+    while ((m = re.exec(line))){
+      const frac = m[3] ? +m[3] / Math.pow(10, m[3].length) : 0;
+      times.push(+m[1] * 60 + +m[2] + frac);
+    }
+    if (times.length){
+      hasTime = true;
+      const txt = line.replace(re, '').trim();
+      times.forEach(t => out.push({ text: txt, time: t }));
+    } else {
+      out.push({ text: line, time: null });
+    }
+  });
+  return hasTime ? out : null;
+}
+
+function importLyrics(){
+  const raw = $('#lyricsInput').value;
+  if (!raw.trim()) return toast('Вставь текст песни');
+  const parsed = tryParseLRC(raw);
+  if (parsed && lines.length && !confirm('Заменить текущие строки?')) return;
+  if (parsed){
+    lines = parsed;
+    syncMetaInputs();
+    toast(`Распознан LRC: ${lines.length} строк`);
+  } else {
+    const arr = raw.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+    if (!arr.length) return toast('Пусто');
+    if (lines.length && !confirm('Заменить текущие строки?')) return;
+    lines = arr.map(t => ({ text: t, time: null }));
+    toast(`Готово: ${lines.length} строк`);
+  }
+  current = lines.findIndex(l => l.time == null);
+  if (current === -1) current = 0;
+  undoStack = [];
+  save(); showTimingView(); renderLines();
+  haptic('success');
+}
+$('#btnImport').addEventListener('click', importLyrics);
+$('#btnSample').addEventListener('click', () => {
+  $('#lyricsInput').value =
+`Я помню чудное мгновенье
+Передо мной явилась ты
+Как мимолётное виденье
+Как гений чистой красоты`;
+  toast('Пример вставлен');
+  haptic('light');
+});
+$('#btnBackText').addEventListener('click', () => {
+  $('#lyricsInput').value = lines.map(l => l.text).join('\n');
+  showImportView();
+});
+$('#btnAddLine').addEventListener('click', () => {
+  pushUndo();
+  lines.push({ text: 'Новая строка', time: null });
+  current = Math.min(current, lines.length - 1);
+  save(); renderLines();
+  haptic('light');
+});
+function showImportView(){
+  $('#importView').classList.remove('hidden');
+  $('#timingView').classList.add('hidden');
+}
+function showTimingView(){
+  $('#importView').classList.add('hidden');
+  $('#timingView').classList.remove('hidden');
+  requestAnimationFrame(() => { resizeWaveform(); drawWaveStatic(); });
+}
+
+/* =========================================================
+   META
+   ========================================================= */
+function syncMetaInputs(){
+  $('#metaTi').value = meta.ti || '';
+  $('#metaAr').value = meta.ar || '';
+  $('#metaAl').value = meta.al || '';
+  $('#metaOffset').value = meta.offset || 0;
+}
+['metaTi','metaAr','metaAl'].forEach(id => {
+  $('#' + id).addEventListener('input', e => {
+    meta[id.replace('meta','').toLowerCase()] = e.target.value;
+    save();
+  });
+});
+$('#metaOffset').addEventListener('input', e => {
+  meta.offset = parseInt(e.target.value, 10) || 0;
+  save();
+});
+
+/* =========================================================
+   EXPORT
+   ========================================================= */
+function buildLRC(){
+  const head = [];
+  if (meta.ti) head.push(`[ti:${meta.ti}]`);
+  if (meta.ar) head.push(`[ar:${meta.ar}]`);
+  if (meta.al) head.push(`[al:${meta.al}]`);
+  head.push(`[by:LRC Studio]`);
+  if (meta.offset) head.push(`[offset:${meta.offset}]`);
+  const body = lines
+    .filter(l => l.time != null)
+    .sort((a,b) => a.time - b.time)
+    .map(l => `${fmtLRC(l.time)}${l.text}`);
+  const parts = [...head];
+  if (body.length) parts.push('', ...body);
+  return parts.join('\n');
+}
+
+$('#btnCopy').addEventListener('click', async () => {
+  const lrc = buildLRC();
+  if (!lrc.includes('[')) return toast('Нечего копировать');
+  try {
+    await navigator.clipboard.writeText(lrc);
+    toast('LRC скопирован');
+    haptic('success');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = lrc;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('LRC скопирован');
+    haptic('success');
+  }
+});
+
+$('#btnDownload').addEventListener('click', () => {
+  const lrc = buildLRC();
+  if (!lines.some(l => l.time != null)) return toast('Сначала отметь хотя бы одну строку');
+  
+  const name = (meta.ti || 'lyrics').replace(/[\\/:*?"<>|]/g, '_');
+  const blob = new Blob([lrc], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  
+  // В Telegram Mini Apps скачивание файлов работает через downloadFile,
+  // либо просто открытие ссылки в новом окне (если поддерживается)
+  if (tg && tg.downloadFile) {
+    try {
+      tg.downloadFile({ url: url, file_name: name + '.lrc' });
+      toast('Файл скачан');
+      haptic('success');
+    } catch(e) {
+      window.open(url, '_blank');
+    }
+  } else {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name + '.lrc';
+    a.click();
+    toast('Файл скачан');
+    haptic('success');
+  }
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+/* =========================================================
+   AI AUTO-TIMING (v3 - Onset Detection)
+   ========================================================= */
+function countSyllables(text){
+  const t = (text || '').toLowerCase();
+  const v = (t.match(/[аеёиоуыэюяaeiouy]/g) || []).length;
+  const chars = (t.match(/[a-zа-яё0-9]/gi) || []).length;
+  return Math.max(1, v + chars * 0.05);
+}
+function showOverlay(text, hint){
+  $('#overlayText').textContent = text || 'Анализирую аудио…';
+  $('#overlayHint').textContent = hint || 'Это может занять несколько секунд';
+  $('#overlay').classList.add('show');
+}
+function hideOverlay(){ $('#overlay').classList.remove('show'); }
+
+async function detectSegments(file){
+  const audioBuffer = await ensureDecoded(file);
+  
+  const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const offlineCtx = new OfflineCtx(1, audioBuffer.length, audioBuffer.sampleRate);
+  const source = offlineCtx.createBufferSource();
+  source.buffer = audioBuffer;
+  
+  const hp = offlineCtx.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 150; 
+  
+  const lp = offlineCtx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 4000;
+  
+  source.connect(hp);
+  hp.connect(lp);
+  lp.connect(offlineCtx.destination);
+  source.start();
+  
+  const filteredBuffer = await offlineCtx.startRendering();
+  
+  const sr = filteredBuffer.sampleRate;
+  const length = filteredBuffer.length;
+  const chs = filteredBuffer.numberOfChannels;
+  let data;
+  if (chs === 1) data = filteredBuffer.getChannelData(0);
+  else {
+    data = new Float32Array(length);
+    for (let c = 0; c < chs; c++){
+      const cd = filteredBuffer.getChannelData(c);
+      for (let i = 0; i < length; i++) data[i] += cd[i] / chs;
+    }
+  }
+  
+  const hopSec = 0.01;
+  const hop = Math.max(1, Math.floor(sr * hopSec));
+  const win = Math.max(1, Math.floor(sr * 0.03));
+  const frames = Math.max(1, Math.floor((length - win) / hop));
+
+  const env = new Float32Array(frames);
+  for (let i = 0; i < frames; i++){
+    const s = i * hop;
+    let sum = 0;
+    for (let j = 0; j < win; j++){ const v = data[s + j]; sum += v * v; }
+    env[i] = Math.sqrt(sum / win);
+  }
+  const smooth = new Float32Array(frames);
+  const k = 3;
+  for (let i = 0; i < frames; i++){
+    let sum = 0, cnt = 0;
+    for (let j = -k; j <= k; j++){
+      const idx = i + j;
+      if (idx >= 0 && idx < frames){ sum += env[idx]; cnt++; }
+    }
+    smooth[i] = sum / cnt;
+  }
+  const winFrames = Math.floor(2 / hopSec);
+  const isActive = new Uint8Array(frames);
+  for (let i = 0; i < frames; i++){
+    const s = Math.max(0, i - winFrames);
+    const e = Math.min(frames, i + winFrames);
+    let sum = 0, sumSq = 0, n = 0;
+    for (let j = s; j < e; j++){ sum += smooth[j]; sumSq += smooth[j]*smooth[j]; n++; }
+    const mean = sum / n;
+    const std = Math.sqrt(Math.max(0, sumSq/n - mean*mean));
+    const thr = mean + 0.2 * std;
+    isActive[i] = smooth[i] > thr ? 1 : 0;
+  }
+  let activeCount = 0;
+  for (let i = 0; i < frames; i++) activeCount += isActive[i];
+  const ratio = activeCount / frames;
+  if (ratio < 0.15 || ratio > 0.85){
+    const sorted = Array.from(smooth).sort((a,b)=>a-b);
+    const target = ratio < 0.15 ? 0.55 : 0.45;
+    const gThr = sorted[Math.floor(sorted.length * (1 - target))];
+    for (let i = 0; i < frames; i++) isActive[i] = smooth[i] > gThr ? 1 : 0;
+  }
+  const gapFrames = Math.floor(0.2 / hopSec);
+  let last = -1;
+  for (let i = 0; i < frames; i++){
+    if (isActive[i]){
+      if (last >= 0 && i - last <= gapFrames){
+        for (let j = last; j < i; j++) isActive[j] = 1;
+      }
+      last = i;
+    }
+  }
+  const minDurFrames = Math.floor(0.15 / hopSec);
+  const segs = [];
+  let start = -1;
+  for (let i = 0; i <= frames; i++){
+    const a = i < frames && isActive[i];
+    if (a && start === -1) start = i;
+    if (!a && start !== -1){
+      if (i - start >= minDurFrames) segs.push({ start: start * hopSec, end: i * hopSec });
+      start = -1;
+    }
+  }
+  return { segs, smooth, hopSec };
+}
+
+function snapToOnset(targetTime, env, hopSec) {
+  const targetIdx = Math.floor(targetTime / hopSec);
+  const searchRadius = Math.floor(0.25 / hopSec);
+  let bestIdx = targetIdx;
+  let bestScore = -1;
+  
+  const startIdx = Math.max(1, targetIdx - searchRadius);
+  const endIdx = Math.min(env.length - 1, targetIdx + searchRadius);
+  
+  for (let i = startIdx; i < endIdx; i++) {
+    const diff = env[i] - env[i - 1];
+    if (diff > 0) {
+      const proximity = 1 - Math.abs(i - targetIdx) / searchRadius;
+      const score = diff * proximity;
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+  }
+  return bestIdx * hopSec;
+}
+
+function applyAutoTiming(segments, smoothEnv, hopSec){
+  detectedSegments = segments;
+  const weights = lines.map(l => countSyllables(l.text));
+  const totalWeight = weights.reduce((a,b)=>a+b, 0);
+  const totalActive = segments.reduce((a,s)=> a + (s.end - s.start), 0);
+  if (totalWeight <= 0 || totalActive <= 0) return false;
+  
+  const cumActive = [0];
+  segments.forEach(s => cumActive.push(cumActive[cumActive.length-1] + (s.end - s.start)));
+  
+  let cumW = 0;
+  lines.forEach((line, i) => {
+    const targetPos = (cumW / totalWeight) * totalActive;
+    
+    let roughTime = segments[segments.length - 1].end;
+    for (let s = 0; s < segments.length; s++){
+      if (targetPos >= cumActive[s] && targetPos <= cumActive[s+1]){
+        roughTime = segments[s].start + (targetPos - cumActive[s]);
+        break;
+      }
+    }
+    
+    // Защита от наложения строк
+    let snapped = snapToOnset(roughTime, smoothEnv, hopSec);
+    if (i > 0 && lines[i-1].time != null) {
+      snapped = Math.max(snapped, lines[i-1].time + 0.05);
+    }
+    line.time = snapped;
+    cumW += weights[i];
+  });
+  return true;
+}
+
+let autoRunning = false;
+async function runAutoTiming(){
+  if (autoRunning) return;
+  if (!audioFile) return toast('Сначала загрузи аудио');
+  if (!lines.length) return toast('Сначала создай строки из текста');
+  if (lines.some(l => l.time != null) && !confirm('Перезаписать существующие тайминги?')) return;
+  autoRunning = true;
+  showOverlay('Анализирую аудио…', 'Ищу вокальные атаки (Onset Detection)');
+  haptic('medium');
+  try {
+    await new Promise(r => setTimeout(r, 30));
+    const { segs, smooth, hopSec } = await detectSegments(audioFile);
+    if (!segs.length) throw new Error('не найдено активных фрагментов');
+    
+    pushUndo();
+    if (!applyAutoTiming(segs, smooth, hopSec)) throw new Error('не удалось распределить строки');
+    
+    current = 0;
+    save(); renderLines();
+    seekTo(lines[0].time || 0);
+    if (!isPlaying()) togglePlay();
+    toast(`AI идеально расставил ${lines.length} строк`);
+    haptic('success');
+  } catch(err){
+    console.error(err);
+    toast('Не удалось: ' + err.message);
+    haptic('error');
+  } finally {
+    autoRunning = false;
+    hideOverlay();
+  }
+}
+$('#btnAuto').addEventListener('click', runAutoTiming);
+$('#btnAuto2').addEventListener('click', runAutoTiming);
+
+/* =========================================================
+   PREVIEW
+   ========================================================= */
+function openPreview(){
+  if (!lines.some(l => l.time != null)) return toast('Сначала расставь тайминги');
+  previewOpen = true; pvActive = -1; pvEls = [];
+  const box = $('#previewLines');
+  box.innerHTML = '';
+  lines.forEach((l, i) => {
+    const d = document.createElement('div');
+    d.className = 'pv-line';
+    d.textContent = l.text || '·';
+    d.addEventListener('click', () => {
+      if (l.time != null) seekTo(l.time);
+      if (!isPlaying()) togglePlay();
+      haptic('light');
+    });
+    box.appendChild(d);
+    pvEls.push(d);
+  });
+  $('#preview').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!isPlaying()) togglePlay();
+  haptic('light');
+}
+function closePreview(){
+  previewOpen = false;
+  $('#preview').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function updatePreviewHighlight(t){
+  let idx = -1;
+  for (let i = 0; i < lines.length; i++){
+    if (lines[i].time != null && lines[i].time <= t) idx = i;
+  }
+  if (idx === pvActive) return;
+  if (pvActive >= 0 && pvEls[pvActive]) pvEls[pvActive].classList.remove('active');
+  pvActive = idx;
+  if (idx >= 0 && pvEls[idx]){
+    pvEls[idx].classList.add('active');
+    pvEls[idx].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+}
+$('#btnPreview').addEventListener('click', openPreview);
+$('#mPreview').addEventListener('click', openPreview);
+$('#btnClosePreview').addEventListener('click', closePreview);
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* =========================================================
+   KEYBOARD
+   ========================================================= */
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement.tagName;
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+  if (e.key === 'Escape' && previewOpen){ closePreview(); return; }
+  if (typing) return;
+  if (e.code === 'Space'){ e.preventDefault(); doTap(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); undo(); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); seekTo(getTime() - 2); }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); seekTo(getTime() + 2); }
+  if (e.key.toLowerCase() === 'p'){ togglePlay(); }
+  if (e.key === '['){ $('#btnSetA').click(); }
+  if (e.key === ']'){ $('#btnSetB').click(); }
+});
+
+/* =========================================================
+   PERSISTENCE
+   ========================================================= */
+let saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem('lrcstudio', JSON.stringify({ lines, current, meta })); } catch {}
+  }, 400);
+}
+function load(){
+  try {
+    const raw = localStorage.getItem('lrcstudio');
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.lines)) return false;
+    lines = d.lines;
+    current = Math.min(d.current || 0, lines.length);
+    meta = Object.assign({ ti:'', ar:'', al:'', offset:0 }, d.meta || {});
+    syncMetaInputs();
+    if (lines.length){ showTimingView(); renderLines(); }
+    return true;
+  } catch { return false; }
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+initThemePicker();
+initWaveform();
+load();
+syncMetaInputs();
+updateTransportUI();
+updateABInfo();
+renderLines();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
